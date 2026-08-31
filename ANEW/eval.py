@@ -2,8 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 
-isolated = pd.read_csv("./data/score_isolated_by_category.csv")
-aggregated = pd.read_csv("./data/score_aggregated_by_category.csv")
+isolated = pd.read_csv("././data/score_isolated_by_category.csv")
+aggregated = pd.read_csv("././data/score_aggregated_by_category.csv")
 
 comparison = isolated.merge(
     aggregated[["categories", "valence_score", "avg_rating"]],
@@ -105,7 +105,7 @@ ax.set_ylabel("Score (concatenado)")
 ax.set_title("Isolado vs. Concatenado por categoria")
 ax.legend()
 plt.tight_layout()
-plt.savefig("./output/isolated_vs_aggregated.png")
+plt.savefig("././output/isolated_vs_aggregated.png")
 plt.close(fig)
 
 corr_isolated, _ = spearmanr(comparison["mean_valence"], comparison["avg_real_rating"])
@@ -130,7 +130,7 @@ axes[1].set_ylabel("Score de valência (concatenado)")
 axes[1].set_title(f"Concatenado vs. Nota Real (ρ={corr_aggregated:.2f})")
 axes[1].legend()
 plt.tight_layout()
-plt.savefig("./output/comparison_with_real_rating.png")
+plt.savefig("././output/comparison_with_real_rating.png")
 plt.close(fig)
 
 print("Gráficos e relatórios salvos em ./output/")
